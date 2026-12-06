@@ -1,39 +1,49 @@
-# Portofolio Pengujian & Kesiapan Go-Live — Aplikasi Wangkas
+# Portofolio Pengujian Aplikasi Wangkas
 
-Repository ini memuat seluruh artefak pengujian bertingkat (Integration, System, Acceptance), pelacakan *defect*, *regression testing* (v1 ke v2), metrik kualitas **ISO/IEC 25010**, serta dokumen kesiapan implementasi untuk aplikasi web **Wangkas (Sistem Uang Kas)**.
+Repository ini berisi dokumentasi kegiatan pengujian dan evaluasi kualitas aplikasi **Wangkas (Sistem Uang Kas)**. Dokumen yang disertakan meliputi perencanaan pengujian, skenario uji, bukti pengujian, pencatatan defect, laporan akhir, metrik kualitas, dan refleksi anggota tim.
 
-## 1. Deskripsi & Ruang Lingkup Aplikasi (Scope)
-**Wangkas** adalah aplikasi berbasis web untuk pengelolaan uang kas pelajar. Pengujian difokuskan pada alur utama berikut:
+## Ringkasan Aplikasi
 
-* **In Scope (Fokus Utama Pengujian):**
-  1. **Login** (`03-evidence/01-login-profil/`) — Login valid/tidak valid, validasi field kosong, akses awal.
-  2. **Dashboard** (`03-evidence/01-login-profil/`) — Ringkasan data kas dan grafik/statistik.
-  3. **Daftar Pelajar** (`03-evidence/02-daftar-pelajar/`) — Tampil data, pencarian, filter/sort, tambah data, validasi.
-  4. **Kas Mingguan** (`03-evidence/06-kas-tambah-kas/`) — Status pembayaran, belum bayar, filter periode/tanggal.
-  5. **Tambah Kas** (`03-evidence/06-kas-tambah-kas/`) — Pilih pelajar, input nominal, validasi, simpan, verifikasi transaksi.
-* **Out of Scope (Hanya dicatat bila ada temuan insidental):**
-  * Daftar Kelas (`03-evidence/03-daftar-kelas/`)
-  * Daftar Jurusan (`03-evidence/04-daftar-jurusan/`)
-  * Daftar Pengguna (`03-evidence/05-daftar-pengguna/`)
-  * Pengaturan Profil (`03-evidence/01-login-profil/`)
+**Wangkas** merupakan aplikasi berbasis web untuk manajemen dan pencatatan uang kas mingguan siswa. Aplikasi ini menyediakan fitur pengelolaan data pelajar, kelas, jurusan, dan pengguna, serta pencatatan dan pemantauan pembayaran kas.
 
-## 2. Anggota Tim & Pembagian Peran
-| No | Nama | Peran Utama | Tanggung Jawab & Artefak Utama |
-| :--- | :--- | :--- | :--- |
-| 1 | **Rizky** | Koordinator / Project Lead | Penetapan scope, pembagian tugas, timeline, kontrol handover, serta refleksi (`Refleksi-Anggota-01.docx`) |
-| 2 | **Hasyim** | Test Planner / QA | Menyusun `Test-Plan-Wangkas.docx`, `Master-Test-Case-Wangkas.docx` (INT, SYS, UAT), Expected Result & Acceptance Criteria (`Refleksi-Anggota-02.docx`) |
-| 3 | **Faras** | Tester (Eksekusi & Retest) | Eksekusi uji v1, pengumpulan bukti di `03-evidence/`, pembuatan `Defect-Log-Wangkas.docx`, serta eksekusi *retest* v2 (`Refleksi-Anggota-03.docx`) |
-| 4 | **Rasyid** | Developer / Fix Owner | Analisis akar penyebab *defect* pada *source code*, *bug fixing* (v1 ke v2), pembaruan status siap *retest* (`Refleksi-Anggota-04.docx`) |
-| 5 | **Zahra** | Reviewer & Quality Analyst | Review hasil testing & *retest*, *usability review*, serta perhitungan indikator metrik di `Metrik-Kualitas-Wangkas.xlsx` (`Refleksi-Anggota-05.docx`) |
-| 6 | **Erlin** | Documentation / Project Charter | Pengelolaan versi dokumen, penyusunan `Laporan-Akhir-PJBL-Wangkas.docx`, *Evidence Index*, dan kelengkapan akhir (`Refleksi-Anggota-06.docx`) |
+Berdasarkan laporan akhir, aplikasi menggunakan **Laravel 12.x**, **Livewire**, dan **MySQL**.
 
-## 3. Cara Menelusuri Bukti (Traceability Guide)
-Setiap angka dan klaim pengujian pada laporan terhubung melalui ID pengujian dan ID bukti:
-* **`01-test-plan/Test-Plan-Wangkas.docx`**: Ruang lingkup, jadwal, kriteria Go/No-Go, dan strategi pengujian.
-* **`02-test-case/Master-Test-Case-Wangkas.docx`**: Daftar skenario uji Integration (`INT`), System (`SYS`), dan Acceptance (`UAT`) beserta status `PASS/FAIL/BLOCKED/NOT RUN`.
-* **`03-evidence/`**: Tangkapan layar (*screenshot*) hasil uji v1 dan v2 yang dikelompokkan berdasarkan folder modul. Format penamaan file: `[ID-Test]_[Nama-Skenario]_[v1/v2].png` (contoh: `SYS-05_TambahKasValid_v1.png`).
-* **`04-defect-log/Defect-Log-Wangkas.docx`**: Log temuan *bug* dari v1, tingkat keparahan, catatan perbaikan Rasyid, dan hasil *retest* Faras.
-* **`05-laporan/Laporan-Akhir-PJBL-Wangkas.docx`**: Laporan akhir terintegrasi (Ringkasan Eksekutif, Test Summary, Implementation Report, Evaluasi ISO/IEC 25010, Rekomendasi, Lessons Learned, dan Evidence Index).
-* **`06-metrik/Metrik-Kualitas-Wangkas.xlsx`**: Dashboard KPI (Pass Rate, DRE, Defect Density, Response Time, Availability), Quality Checklist ISO 25010, analisis Pareto & 5 Whys, serta perbandingan v1 vs v2.
-* **`07-refleksi/`**: Refleksi individu tiap anggota menggunakan siklus Gibbs (`Refleksi-Anggota-01.docx` s.d. `06.docx`).
-```[cite: 3, 6]
+## Ringkasan Pengujian
+
+Pengujian dilakukan terhadap 9 modul, yaitu Login, Dashboard, Daftar Pelajar, Daftar Kelas, Daftar Jurusan, Daftar Pengguna, Pengaturan Profil, Kas Mingguan, dan Tambah Kas.
+
+Pengujian dilaksanakan dalam dua tahap:
+
+| Tahap Pengujian | Tanggal | PASS | FAIL | NOT RUN |
+|---|---|---:|---:|---:|
+| Pengujian awal (v1) | 30 September 2026 | 34 | 5 | 10 |
+| Retest dan regression (v2) | 3 Oktober 2026 | 49 | 0 | 0 |
+
+Pada tahap retest dan regression, seluruh **49 test case berhasil lulus (100%)**. Lima defect yang ditemukan pada pengujian awal telah ditangani dan dinyatakan lulus retest.
+
+Berdasarkan evaluasi dalam laporan akhir, keputusan kesiapan implementasi aplikasi adalah **CONDITIONAL GO (GO BERSYARAT)**. Artinya, masih terdapat beberapa rekomendasi yang perlu diselesaikan sebelum implementasi operasional, termasuk sinkronisasi statistik, kejelasan indikator informasi kas, pembersihan data dummy, dan pelengkapan bukti pengujian.
+
+## Struktur Repository
+
+- `01-test-plan/` — Dokumen perencanaan dan *Test Plan*.
+- `02-test-case/` — Dokumen skenario pengujian dan *Requirement-to-Test Traceability Matrix*.
+- `03-evidence/` — Screenshot atau bukti pelaksanaan pengujian aplikasi.
+- `04-defect-log/` — Catatan defect dan dokumen hasil retest.
+- `05-laporan/` — Laporan akhir terintegrasi mengenai pengujian, evaluasi kualitas, dan kesiapan implementasi.
+- `06-metrik/` — Rekapitulasi dan dashboard metrik kualitas.
+- `07-refleksi/` — Dokumen refleksi individu anggota tim.
+
+## Tim Penyusun dan Kontribusi
+
+| No. | Nama | NIM | Tugas | Kontribusi |
+|---:|---|---|---|---|
+| 1 | M. Rizki Azizzul Haki | 701240126 | Project Lead / Koordinator | Mengoordinasikan tim, menetapkan ruang lingkup dan pembagian tugas, serta mengendalikan proses dan koordinasi proyek. |
+| 2 | Hasyim Muzadi | 701240132 | Test Planner / QA Analyst | Menyusun perencanaan pengujian, test case, expected result, dan acceptance criteria. |
+| 3 | Faras Alfarabi | 701240149 | Integration & System Tester | Melaksanakan pengujian, mengumpulkan bukti, mencatat hasil pengujian, serta melakukan retest dan regression testing. |
+| 4 | Rasyid Muhammad Syihab | 701240141 | Developer / Fix Owner | Menganalisis akar penyebab defect dan melakukan perbaikan pada aplikasi. |
+| 5 | Zahra | 701240147 | Reviewer / Stakeholder (UAT & Usability) | Meninjau hasil pengujian, melakukan usability review, serta mengevaluasi penerimaan dan kualitas aplikasi. |
+| 6 | Erlina Sari | 701240152 | Implementation & Documentation Lead | Mengelola dokumentasi proyek, menyusun laporan akhir, dan memastikan kelengkapan dokumen proyek. |
+
+---
+
+Repository ini disusun sebagai ringkasan portofolio kerja kelompok dalam kegiatan pengujian dan evaluasi kualitas aplikasi Wangkas.
